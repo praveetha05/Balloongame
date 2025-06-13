@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            overflow: hidden;
+            background-image: url(Nature-Colorful-Background.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-color: violet;
+            background-blend-mode: multiply;
+           height:100vh;
+        }
+        @keyframes moveUp {
+          from {
+              transform: translateY(600px);
+             
+          }
+          to {
+              transform: translateY(-100vh);
+          }
+      }
+
+      
+        .imgcontainer {
+      position: absolute;
+   transform: translateY(600px);
+      left: 0VW;
+      animation: moveUp 5s linear infinite;
+  
+      
+    }
+    .imgcontainer img{
+        width: 150px;
+        height: 300px;
+    }
+
+    .text{
+      position: absolute;
+      top: 20%;
+      left: 35%;
+    font-size: 50px;
+      color: white;
+      padding: 10px;
+     
+    }
+    .count{
+      background-color: green;
+      border: 2px solid black;
+      color: white;
+      font-size: xx-large;
+    }
+
+    p{
+     font-weight: bolder;
+      padding: 50px;
+      font-size: 100px;
+      color: white;
+
+    }
+
+
+    </style>
+</head>
+<body>
+
+  <p></p>
+<script>
+    window.onload=function(){
+let s=setInterval(color,2000)
+    }
+
+  
+    function color(){
+
+    let letter=["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"];
+    let arr=["blue-removebg-preview.png",
+    "black-removebg-preview.png",
+    "gray-removebg-preview.png",
+    "green-removebg-preview.png",
+    "pink-removebg-preview.png",
+    "red-removebg-preview.png",
+    "double-removebg-preview.png"]
+
+
+    let container=document.createElement("div")
+       container.classList.add("imgcontainer")
+    let img=document.createElement("img")
+    let bindex=Math.floor(Math.random()*7)
+    img.src=arr[bindex]
+
+    let txt=document.createElement("div")
+    txt.classList.add("text")
+    let cindex=Math.floor(Math.random()*24)
+    txt.textContent=letter[cindex]
+
+    container.appendChild(img)
+    container.appendChild(txt)
+
+    document.body.appendChild(container)
+    let left=Math.floor(Math.random()*100)
+    container.style.left=left+"vw";
+    container.dataset.text=txt.textContent;
+
+}
+
+document.addEventListener("keydown",(event)=>{
+
+  let key=event.key.toLowerCase();
+  let balloon=document.querySelectorAll(".imgcontainer")
+  let count=0;
+let para=document.querySelector("p")
+  balloon.forEach(container=>{
+  let balloontxt=container.dataset.text
+ 
+  if(key==balloontxt.toLowerCase()){
+    container.style.display="none"
+
+  }
+
+  
+if(container.style.display=="none"){
+  count+=1;
+para.textContent="Score:"+count
+
+}
+  
+  })
+})
+
+
+
+
+    
+
+</script>
+    
+</body>
+</html>
